@@ -14,6 +14,10 @@ class DashboardController extends Controller
         /** @var \App\Models\User $user */
         $user = Auth::user();
 
+          if ($user->isManager()) {
+        return redirect()->route('manager.dashboard');
+    }
+    
         // Owner: lihat ringkasan SEMUA cabang
         if ($user->isOwner()) {
             $branches = Branch::withCount('transactions')->get();
