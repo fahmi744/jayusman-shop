@@ -5,6 +5,8 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\BranchController;
 use App\Http\Controllers\EmployeeController;
+use App\Http\Controllers\ProductController;
+use App\Http\Controllers\ManagerController;
 
 Route::get('/', function () {
     return redirect()->route('login');
@@ -32,3 +34,30 @@ Route::resource('branches', BranchController::class)
 Route::resource('employees', EmployeeController::class)
 
     ->middleware('auth');
+
+Route::resource('products', ProductController::class)
+    ->middleware('auth');
+
+    Route::middleware('auth')->group(function () {
+
+    Route::get('/manager/dashboard',
+        [ManagerController::class, 'dashboard'])
+        ->name('manager.dashboard');
+
+    Route::get('/manager/transactions',
+        [ManagerController::class, 'transactions'])
+        ->name('manager.transactions');
+
+    Route::get('/manager/stocks',
+        [ManagerController::class, 'stocks'])
+        ->name('manager.stocks');
+
+    Route::get('/manager/employees',
+        [ManagerController::class, 'employees'])
+        ->name('manager.employees');
+
+    Route::get('/manager/reports',
+        [ManagerController::class, 'reports'])
+        ->name('manager.reports');
+
+});

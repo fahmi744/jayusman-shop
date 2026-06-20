@@ -60,6 +60,11 @@
                 Karyawan
             </a>
 
+            <a href="{{ route('products.index') }}"
+                class="px-3 py-2 rounded-lg hover:bg-gray-100">
+                Produk
+            </a>
+
         </nav>
 
         {{-- USER --}}
