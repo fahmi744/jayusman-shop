@@ -24,6 +24,8 @@
                 <th class="text-left py-3">Kode</th>
                 <th class="text-left py-3">Nama Cabang</th>
                 <th class="text-left py-3">Kota</th>
+                <th class="text-left py-3">Alamat</th>
+                <th class="text-left py-3">Telepon</th>
                 <th class="text-left py-3">Status</th>
                 <th class="text-center py-3">Aksi</th>
             </tr>
@@ -48,6 +50,14 @@
                     </td>
 
                     <td class="py-3">
+                        {{ $branch->address }}
+                    </td>
+
+                    <td class="py-3">
+                        {{ $branch->phone }}
+                    </td>
+
+                    <td class="py-3">
                         {{ $branch->is_active ? 'Aktif' : 'Nonaktif' }}
                     </td>
 
@@ -58,6 +68,24 @@
                             Edit
                         </a>
 
+                        <form action="{{ route('branches.destroy', $branch->id) }}"
+                            method="POST"
+                            class="inline">
+
+                            @csrf
+                            @method('DELETE')
+
+                            <button
+                                type="submit"
+                                onclick="return confirm('Yakin ingin menghapus cabang ini?')"
+                                class="text-red-600">
+
+                                Hapus
+
+                            </button>
+
+                        </form>
+
                     </td>
 
                 </tr>
@@ -65,7 +93,7 @@
             @empty
 
                 <tr>
-                    <td colspan="5" class="text-center py-6 text-gray-500">
+                    <td colspan="7" class="text-center py-6 text-gray-500">
                         Belum ada data cabang
                     </td>
                 </tr>
