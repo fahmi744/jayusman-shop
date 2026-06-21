@@ -91,7 +91,7 @@
                 </svg>
                 Masuk
             </button>
-        </form>
+        </form> 
 
         <p class="text-center text-xs text-gray-400 mt-6">
             &copy; {{ date('Y') }} Jayusman Shop · All rights reserved

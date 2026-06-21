@@ -4,79 +4,96 @@
 
 @section('content')
 
-<div class="bg-white rounded-xl border border-gray-200 p-6">
+<div class="max-w-3xl bg-white rounded-2xl border border-slate-200/70 shadow-sm p-6">
+    <div class="border-b border-slate-100 pb-4 mb-6">
+        <h2 class="text-lg font-bold text-slate-900 tracking-tight">
+            Perbarui Informasi Cabang
+        </h2>
+        <p class="text-xs text-slate-400 mt-0.5">
+            Ubah rincian data cabang di bawah ini dan simpan perubahan yang dilakukan.
+        </p>
+    </div>
 
-    <h2 class="text-xl font-semibold mb-6">
-        Edit Cabang
-    </h2>
-
-    <form method="POST"
-          action="{{ route('branches.update', $branch->id) }}">
-
+    <form method="POST" action="{{ route('branches.update', $branch->id) }}" class="space-y-5">
         @csrf
         @method('PUT')
 
-        <div class="mb-4">
-            <label>Kode Cabang</label>
-            <input type="text"
-                   name="code"
-                   value="{{ $branch->code }}"
-                   class="w-full border rounded-lg p-2">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <!-- Kode Cabang -->
+            <div>
+                <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Kode Cabang</label>
+                <input type="text"
+                       name="code"
+                       value="{{ $branch->code }}"
+                       required
+                       class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-sm text-slate-800 focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 bg-white transition-all">
+            </div>
+
+            <!-- Nama Cabang -->
+            <div>
+                <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Nama Cabang</label>
+                <input type="text"
+                       name="name"
+                       value="{{ $branch->name }}"
+                       required
+                       class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-sm text-slate-800 focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 bg-white transition-all">
+            </div>
         </div>
 
-        <div class="mb-4">
-            <label>Nama Cabang</label>
-            <input type="text"
-                   name="name"
-                   value="{{ $branch->name }}"
-                   class="w-full border rounded-lg p-2">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <!-- Kota -->
+            <div>
+                <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Kota</label>
+                <input type="text"
+                       name="city"
+                       value="{{ $branch->city }}"
+                       required
+                       class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-sm text-slate-800 focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 bg-white transition-all">
+            </div>
+
+            <!-- Telepon -->
+            <div>
+                <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Nomor Telepon</label>
+                <input type="text"
+                       name="phone"
+                       value="{{ $branch->phone }}"
+                       class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-sm text-slate-800 focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 bg-white transition-all">
+            </div>
         </div>
 
-        <div class="mb-4">
-            <label>Kota</label>
-            <input type="text"
-                   name="city"
-                   value="{{ $branch->city }}"
-                   class="w-full border rounded-lg p-2">
-        </div>
-
-        <div class="mb-4">
-            <label>Alamat</label>
+        <!-- Alamat -->
+        <div>
+            <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Alamat Lengkap</label>
             <input type="text"
                    name="address"
                    value="{{ $branch->address }}"
-                   class="w-full border rounded-lg p-2">
+                   required
+                   class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-sm text-slate-800 focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 bg-white transition-all">
         </div>
 
-        <div class="mb-4">
-            <label>Telepon</label>
-            <input type="text"
-                   name="phone"
-                   value="{{ $branch->phone }}"
-                   class="w-full border rounded-lg p-2">
-        </div>
-        <div class="mb-4">
-            <label>Status</label>
+        <!-- Status -->
+        <div>
+            <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Status Operasional</label>
             <select name="is_active"
-                    class="w-full border rounded-lg p-2">
-                <option value="1" {{ $branch->is_active ? 'selected' : '' }}>
-                    Aktif
-                </option>
-                <option value="0" {{ !$branch->is_active ? 'selected' : '' }}>
-                    Nonaktif
-                </option>
+                    class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-sm text-slate-800 focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 bg-white transition-all appearance-none cursor-pointer">
+                <option value="1" {{ $branch->is_active ? 'selected' : '' }}>Aktif (Bisa Digunakan Transaksi)</option>
+                <option value="0" {{ !$branch->is_active ? 'selected' : '' }}>Nonaktif</option>
             </select>
         </div>
-        <button
-            type="submit"
-            class="bg-blue-600 text-white px-4 py-2 rounded-lg">
 
-            Update
-
-        </button>
+        <!-- Action Buttons -->
+        <div class="flex items-center justify-end gap-3 pt-4 border-t border-slate-100">
+            <a href="{{ route('branches.index') }}" 
+               class="px-4 py-2.5 rounded-xl border border-slate-200 text-sm font-semibold text-slate-600 hover:bg-slate-50 transition-colors">
+                Batal
+            </a>
+            <button type="submit"
+                    class="bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm px-5 py-2.5 rounded-xl shadow-sm shadow-indigo-100 transition-all cursor-pointer">
+                Update Cabang
+            </button>
+        </div>
 
     </form>
-
 </div>
 
 @endsection
