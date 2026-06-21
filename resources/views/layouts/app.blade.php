@@ -28,44 +28,30 @@
             </div>
         </div>
 
-        {{-- MENU --}}
-        <nav class="flex flex-col gap-1 px-3 pt-4 flex-1">
+       {{-- MENU --}}
+<nav class="flex flex-col gap-1 px-3 pt-4 flex-1">
 
-            <p class="text-[10px] text-gray-400 uppercase tracking-wider px-2 mb-1">
-                Menu
-            </p>
+    @if(auth()->user()->role == 'owner')
+        @include('layouts.sidebar.owner')
+    @endif
 
-            <a href="{{ route('dashboard') }}"
-                class="px-3 py-2 rounded-lg hover:bg-gray-100">
-                Dashboard
-            </a>
+    @if(auth()->user()->role == 'manager')
+        @include('layouts.sidebar.manager')
+    @endif
 
-            <a href="{{ route('branches.index') }}"
-                class="px-3 py-2 rounded-lg hover:bg-gray-100">
-                Cabang
-            </a>
+    @if(auth()->user()->role == 'supervisor')
+        @include('layouts.sidebar.supervisor')
+    @endif
 
-            <a href="#"
-                class="px-3 py-2 rounded-lg hover:bg-gray-100">
-                Laporan
-            </a>
+    @if(auth()->user()->role == 'cashier')
+        @include('layouts.sidebar.cashier')
+    @endif
 
-            <a href="#"
-                class="px-3 py-2 rounded-lg hover:bg-gray-100">
-                Stok
-            </a>
+    @if(auth()->user()->role == 'warehouse')
+        @include('layouts.sidebar.warehouse')
+    @endif
 
-            <a href="{{ route('employees.index') }}"
-                class="px-3 py-2 rounded-lg hover:bg-gray-100">
-                Karyawan
-            </a>
-
-            <a href="{{ route('products.index') }}"
-                class="px-3 py-2 rounded-lg hover:bg-gray-100">
-                Produk
-            </a>
-
-        </nav>
+</nav>
 
         {{-- USER --}}
         <div class="px-5 py-4 border-t border-gray-200">

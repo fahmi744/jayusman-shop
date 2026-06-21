@@ -4,41 +4,53 @@
 
 @section('content')
 
-<div class="bg-white p-6 rounded-xl shadow">
+<div class="bg-white rounded-xl border p-6">
 
-    <h2 class="text-2xl font-bold mb-5">
-        Stok Barang Cabang
+    <h2 class="text-xl font-semibold mb-5">
+        Data Stok
     </h2>
 
-    <table class="w-full border">
+    <table class="w-full">
 
-        <thead class="bg-gray-100">
+        <thead>
 
-            <tr>
-                <th class="border p-3">Produk</th>
-                <th class="border p-3">Stok</th>
-                <th class="border p-3">Status</th>
+            <tr class="border-b">
+                <th class="p-3 text-left">Produk</th>
+                <th class="p-3 text-left">Stok</th>
+                <th class="p-3 text-left">Min Stok</th>
             </tr>
 
         </thead>
 
         <tbody>
 
+        @forelse($inventories as $inventory)
+
+            <tr class="border-b">
+
+                <td class="p-3">
+                    {{ $inventory->product->name }}
+                </td>
+
+                <td class="p-3">
+                    {{ $inventory->stock }}
+                </td>
+
+                <td class="p-3">
+                    {{ $inventory->min_stock }}
+                </td>
+
+            </tr>
+
+        @empty
+
             <tr>
-                <td class="border p-2">Indomie Goreng</td>
-                <td class="border p-2">120</td>
-                <td class="border p-2 text-green-600">
-                    Aman
+                <td colspan="3" class="text-center py-5">
+                    Belum ada data stok
                 </td>
             </tr>
 
-            <tr>
-                <td class="border p-2">Aqua 600ml</td>
-                <td class="border p-2">5</td>
-                <td class="border p-2 text-red-600">
-                    Menipis
-                </td>
-            </tr>
+        @endforelse
 
         </tbody>
 

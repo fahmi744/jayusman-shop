@@ -1,4 +1,4 @@
-<!doctype html>
+<!-- <!doctype html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -24,9 +24,8 @@
             @foreach($lowStock as $item)
                 <li>{{ $item->product->name ?? 'Produk tidak tersedia' }} - Cabang: {{ $item->branch->name ?? $item->branch_id }} (Stok: {{ $item->stock }}, Minimum: {{ $item->min_stock }})</li>
             @endforeach
-        </ul>
-    @else
-        <p>Tidak ada stok rendah.</p>
+        </ul
+    @else        <p>Tidak </p>
     @endif
 </body>
-</html>
+</html> -->

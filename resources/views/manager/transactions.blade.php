@@ -4,37 +4,58 @@
 
 @section('content')
 
-<div class="bg-white p-6 rounded-xl shadow">
+<div class="bg-white rounded-xl border p-6">
 
-    <div class="flex justify-between mb-5">
+    <h2 class="text-xl font-semibold mb-5">
+        Data Transaksi
+    </h2>
 
-        <h2 class="text-2xl font-bold">
-            Daftar Transaksi
-        </h2>
+    <table class="w-full">
 
-    </div>
+        <thead>
 
-    <table class="w-full border">
-
-        <thead class="bg-gray-100">
-
-            <tr>
-                <th class="p-3 border">No</th>
-                <th class="p-3 border">Tanggal</th>
-                <th class="p-3 border">Kasir</th>
-                <th class="p-3 border">Total</th>
+            <tr class="border-b">
+                <th class="p-3 text-left">Invoice</th>
+                <th class="p-3 text-left">Kasir</th>
+                <th class="p-3 text-left">Total</th>
+                <th class="p-3 text-left">Tanggal</th>
             </tr>
 
         </thead>
 
         <tbody>
 
-            <tr>
-                <td class="border p-2">1</td>
-                <td class="border p-2">2026-06-20</td>
-                <td class="border p-2">Andi</td>
-                <td class="border p-2">Rp 250.000</td>
+        @forelse($transactions as $transaction)
+
+            <tr class="border-b">
+
+                <td class="p-3">
+                    {{ $transaction->invoice_number }}
+                </td>
+
+                <td class="p-3">
+                    {{ $transaction->user->name }}
+                </td>
+
+                <td class="p-3">
+                    Rp {{ number_format($transaction->total_amount,0,',','.') }}
+                </td>
+
+                <td class="p-3">
+                    {{ $transaction->created_at->format('d-m-Y') }}
+                </td>
+
             </tr>
+
+        @empty
+
+            <tr>
+                <td colspan="4" class="text-center py-5">
+                    Belum ada transaksi
+                </td>
+            </tr>
+
+        @endforelse
 
         </tbody>
 

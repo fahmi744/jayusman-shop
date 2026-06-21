@@ -40,6 +40,33 @@
                    class="w-full border rounded-lg p-2">
         </div>
 
+        <div class="mb-4">
+            <label>Alamat</label>
+            <input type="text"
+                   name="address"
+                   value="{{ $branch->address }}"
+                   class="w-full border rounded-lg p-2">
+        </div>
+
+        <div class="mb-4">
+            <label>Telepon</label>
+            <input type="text"
+                   name="phone"
+                   value="{{ $branch->phone }}"
+                   class="w-full border rounded-lg p-2">
+        </div>
+        <div class="mb-4">
+            <label>Status</label>
+            <select name="is_active"
+                    class="w-full border rounded-lg p-2">
+                <option value="1" {{ $branch->is_active ? 'selected' : '' }}>
+                    Aktif
+                </option>
+                <option value="0" {{ !$branch->is_active ? 'selected' : '' }}>
+                    Nonaktif
+                </option>
+            </select>
+        </div>
         <button
             type="submit"
             class="bg-blue-600 text-white px-4 py-2 rounded-lg">

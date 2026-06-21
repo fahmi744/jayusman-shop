@@ -11,38 +11,61 @@ class BranchController extends Controller
     {
         $branches = Branch::all();
 
-        return view('branches.index', compact('branches'));
+        return view('owner.branches.index', compact('branches'));
     }
 
     public function create()
     {
-        return view('branches.create');
+        return view('owner.branches.create');
     }
 
-    public function store(Request $request)
-    {
-        Branch::create($request->validate([
-            'name' => 'required',
-            'code' => 'required',
-            'city' => 'required',
-        ]));
+public function store(Request $request)
+{
+    $validated = $request->validate([
+        'name'      => 'required',
+        'code'      => 'required|unique:branches,code',
+        'city'      => 'required',
+        'address'   => 'required',
+        'phone'     => 'required',
+        'is_active' => 'nullable|boolean',
+    ]);
 
-        return redirect()->route('branches.index');
-    }
+    Branch::create($validated);
+
+    return redirect()
+        ->route('branches.index')
+        ->with('success', 'Cabang berhasil ditambahkan');
+}
 
     public function edit(Branch $branch)
     {
-        return view('branches.edit', compact('branch'));
+        return view('owner.branches.edit', compact('branch'));
     }
 
-    public function update(Request $request, Branch $branch)
-    {
-        $branch->update($request->validate([
-            'name' => 'required',
-            'code' => 'required',
-            'city' => 'required',
-        ]));
+public function update(Request $request, Branch $branch)
+{
+    $validated = $request->validate([
+        'name'      => 'required',
+        'code'      => 'required|unique:branches,code,' . $branch->id,
+        'city'      => 'required',
+        'address'   => 'required',
+        'phone'     => 'required',
+        'is_active' => 'nullable|boolean',
+    ]);
 
-        return redirect()->route('branches.index');
+    $branch->update($validated);
+
+    return redirect()
+        ->route('branches.index')
+        ->with('success', 'Cabang berhasil diperbarui');
+}
+
+    public function destroy(Branch $branch)
+    {
+        $branch->delete();
+
+        return redirect()
+            ->route('branches.index')
+            ->with('success', 'Cabang berhasil dihapus');
     }
 }

@@ -4,37 +4,53 @@
 
 @section('content')
 
-<div class="bg-white p-6 rounded-xl shadow">
+<div class="bg-white rounded-xl border p-6">
 
-    <h2 class="text-2xl font-bold mb-5">
+    <h2 class="text-xl font-semibold mb-5">
         Karyawan Cabang
     </h2>
 
-    <table class="w-full border">
+    <table class="w-full">
 
-        <thead class="bg-gray-100">
+        <thead>
 
-            <tr>
-                <th class="border p-3">Nama</th>
-                <th class="border p-3">Role</th>
-                <th class="border p-3">Status</th>
+            <tr class="border-b">
+                <th class="p-3 text-left">Nama</th>
+                <th class="p-3 text-left">Email</th>
+                <th class="p-3 text-left">Role</th>
             </tr>
 
         </thead>
 
         <tbody>
 
-            <tr>
-                <td class="border p-2">Budi</td>
-                <td class="border p-2">Supervisor</td>
-                <td class="border p-2">Aktif</td>
+        @forelse($employees as $employee)
+
+            <tr class="border-b">
+
+                <td class="p-3">
+                    {{ $employee->name }}
+                </td>
+
+                <td class="p-3">
+                    {{ $employee->email }}
+                </td>
+
+                <td class="p-3">
+                    {{ ucfirst($employee->role) }}
+                </td>
+
             </tr>
 
+        @empty
+
             <tr>
-                <td class="border p-2">Sinta</td>
-                <td class="border p-2">Cashier</td>
-                <td class="border p-2">Aktif</td>
+                <td colspan="3" class="text-center py-5">
+                    Belum ada data karyawan
+                </td>
             </tr>
+
+        @endforelse
 
         </tbody>
 

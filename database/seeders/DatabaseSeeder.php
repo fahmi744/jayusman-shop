@@ -15,6 +15,7 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
+       
         // 5 Cabang sesuai kasus
         $branches = [
             ['name' => 'Jakarta',  'code' => 'JKT-01', 'city' => 'Jakarta'],
@@ -55,5 +56,10 @@ class DatabaseSeeder extends Seeder
                 'is_active' => true,
             ]));
         }
+
+         $this->call([
+            ProductSeeder::class,
+            InventorySeeder::class,
+        ]);
     }
 }

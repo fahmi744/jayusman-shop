@@ -14,21 +14,55 @@ class DashboardController extends Controller
         /** @var \App\Models\User $user */
         $user = Auth::user();
 
-          if ($user->isManager()) {
-        return redirect()->route('manager.dashboard');
-    }
-    
-        // Owner: lihat ringkasan SEMUA cabang
-        if ($user->isOwner()) {
+        /*
+        |--------------------------------------------------------------------------
+        | Redirect berdasarkan role
+        |--------------------------------------------------------------------------
+        */
+
+        if ($user->role === 'manager') {
+            return redirect()->route('manager.dashboard');
+        }
+
+        if ($user->role === 'cashier') {
+            return redirect()->route('cashier.dashboard');
+        }
+
+        if ($user->role === 'warehouse') {
+            return redirect()->route('warehouse.dashboard');
+        }
+
+        if ($user->role === 'supervisor') {
+            return redirect()->route('supervisor.dashboard');
+        }
+
+        /*
+        |--------------------------------------------------------------------------
+        | Dashboard Owner
+        |--------------------------------------------------------------------------
+        */
+
+        if ($user->role === 'owner') {
+
             $branches = Branch::withCount('transactions')->get();
 
-            $totalRevenue = Transaction::where('status', 'completed')->sum('total_amount');
+            $totalRevenue = Transaction::where(
+                'status',
+                'completed'
+            )->sum('total_amount');
 
-            $lowStock = Inventory::with(['product', 'branch'])
-                ->whereColumn('stock', '<=', 'min_stock')
-                ->get();
+            $lowStock = Inventory::with([
+                'product',
+                'branch'
+            ])
+            ->whereColumn(
+                'stock',
+                '<=',
+                'min_stock'
+            )
+            ->get();
 
-            return view('dashboard.owner', [
+            return view('owner.dashboard', [
                 'role'         => 'owner',
                 'branches'     => $branches,
                 'totalRevenue' => $totalRevenue,
@@ -36,28 +70,43 @@ class DashboardController extends Controller
             ]);
         }
 
-        // Manager, Supervisor, Cashier, Warehouse: data terbatas cabang sendiri
+        /*
+        |--------------------------------------------------------------------------
+        | Fallback Dashboard
+        |--------------------------------------------------------------------------
+        */
+
         $branchId = $user->branch_id;
 
-        $todayRevenue = Transaction::where('branch_id', $branchId)
-            ->where('status', 'completed')
-            ->whereDate('created_at', today())
-            ->sum('total_amount');
+        $todayRevenue = Transaction::where(
+            'branch_id',
+            $branchId
+        )
+        ->where('status', 'completed')
+        ->whereDate('created_at', today())
+        ->sum('total_amount');
 
-        $todayTransactionCount = Transaction::where('branch_id', $branchId)
-            ->whereDate('created_at', today())
-            ->count();
+        $todayTransactionCount = Transaction::where(
+            'branch_id',
+            $branchId
+        )
+        ->whereDate('created_at', today())
+        ->count();
 
         $lowStock = Inventory::with('product')
             ->where('branch_id', $branchId)
-            ->whereColumn('stock', '<=', 'min_stock')
+            ->whereColumn(
+                'stock',
+                '<=',
+                'min_stock'
+            )
             ->get();
 
         return view('dashboard', [
-            'role'                   => $user->role,
-            'todayRevenue'           => $todayRevenue,
-            'todayTransactionCount'  => $todayTransactionCount,
-            'lowStock'               => $lowStock,
+            'role'                  => $user->role,
+            'todayRevenue'          => $todayRevenue,
+            'todayTransactionCount' => $todayTransactionCount,
+            'lowStock'              => $lowStock,
         ]);
     }
 }

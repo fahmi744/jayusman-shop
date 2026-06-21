@@ -7,6 +7,10 @@ use App\Http\Controllers\BranchController;
 use App\Http\Controllers\EmployeeController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\ManagerController;
+use App\Http\Controllers\CashierController;
+use App\Http\Controllers\WarehouseController;
+use App\Http\Controllers\SupervisorController;
+use App\Http\Controllers\OwnerReportController;
 
 Route::get('/', function () {
     return redirect()->route('login');
@@ -32,12 +36,19 @@ Route::resource('branches', BranchController::class)
     ->middleware('auth');
     
 Route::resource('employees', EmployeeController::class)
-
     ->middleware('auth');
 
 Route::resource('products', ProductController::class)
     ->middleware('auth');
 
+
+//report owner bisa diakses oleh semua role, tapi isinya beda-beda tergantung role
+Route::get(
+    '/owner/reports',
+    [OwnerReportController::class, 'index']
+)->name('owner.reports');
+
+// Manager bisa lihat dashboard, transaksi, stok, pegawai, dan laporan semua cabang
     Route::middleware('auth')->group(function () {
 
     Route::get('/manager/dashboard',
@@ -61,3 +72,69 @@ Route::resource('products', ProductController::class)
         ->name('manager.reports');
 
 });
+
+//Kasir bisa lihat dashboard, transaksi, tapi gak bisa lihat stok, pegawai, dan laporan
+Route::get(
+    '/cashier/dashboard',
+    [CashierController::class,'dashboard']
+)->name('cashier.dashboard');
+
+Route::get(
+    '/cashier/transaction',
+    [CashierController::class,'create']
+)->name('cashier.transaction');
+
+Route::post(
+    '/cashier/store',
+    [CashierController::class,'store']
+)->name('cashier.store');
+
+//Warehouse bisa lihat dashboard, stok, barang masuk, barang keluar, tapi gak bisa lihat transaksi, pegawai, dan laporan
+Route::middleware('auth')->group(function () {
+
+    Route::get(
+        '/warehouse/dashboard',
+        [WarehouseController::class, 'dashboard']
+    )->name('warehouse.dashboard');
+
+    Route::get(
+        '/warehouse/stocks',
+        [WarehouseController::class, 'stocks']
+    )->name('warehouse.stocks');
+
+    Route::get(
+        '/warehouse/stocks_in',
+        [WarehouseController::class, 'stockIn']
+    )->name('warehouse.stocks_in');
+
+    Route::post(
+        '/warehouse/stocks_in',
+        [WarehouseController::class, 'storeStockIn']
+    );
+
+    Route::get(
+        '/warehouse/stocks_out',
+        [WarehouseController::class, 'stockOut']
+    )->name('warehouse.stocks_out');
+
+    Route::post(
+        '/warehouse/stocks_out',
+        [WarehouseController::class, 'storeStockOut']
+    );
+});
+
+//Supervisor bisa lihat dashboard, transaksi, tapi gak bisa lihat stok, pegawai, dan laporan
+Route::middleware('auth')->group(function () {
+
+    Route::get(
+        '/supervisor/dashboard',
+        [SupervisorController::class, 'dashboard']
+    )->name('supervisor.dashboard');
+
+    Route::get(
+        '/supervisor/transactions',
+        [SupervisorController::class, 'transactions']
+    )->name('supervisor.transactions');
+
+});
+
