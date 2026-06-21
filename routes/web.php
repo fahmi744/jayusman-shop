@@ -136,5 +136,10 @@ Route::middleware('auth')->group(function () {
         [SupervisorController::class, 'transactions']
     )->name('supervisor.transactions');
 
+    Route::get(
+        '/supervisor/reports',
+        [SupervisorController::class,'reports']
+    )->name('supervisor.reports');
+
 });
 
